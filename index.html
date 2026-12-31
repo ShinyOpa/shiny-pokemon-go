@@ -247,11 +247,32 @@ html.pgo-intro-running:has(#pgoIntro.pgo-intro-merging:not(.pgo-intro-closing)) 
 .scan-footer{position:static;padding:10px 0;background:#17283a;margin-top:12px}
 .scan-footer #scanCount{font-size:13px;color:#ffe08b}
 .scan-suggestions:empty{display:none}
-.scan-suggestion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:5px}.scan-candidate{min-width:0;touch-action:manipulation}.scan-gallery[hidden]{display:none!important}.scan-confirm-choice[hidden]{display:none!important}#scanPanel .scan-confirm-choice{background:#08714d;border-color:#27b985;font-weight:700}#scanPanel .scan-candidate.scan-chosen{background:#145b43;border:2px solid #68e4a6;outline:none!important}.scan-candidate-status{display:block;color:#a6f5c5;font-weight:bold}.scan-card.scan-selected{border-color:#68e4a6}.scan-gallery-tools{display:flex;flex-wrap:wrap;gap:6px}.scan-gallery-tools button{flex:1}.scan-alternatives{display:grid;gap:8px}.scan-preview{min-width:0;overflow-wrap:anywhere}
+.scan-suggestion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:5px}.scan-candidate{min-width:0;touch-action:manipulation}.scan-gallery[hidden]{display:none!important}.scan-gallery{display:grid;gap:8px}.scan-card{scroll-margin-top:12px}.scan-confirm-choice[hidden]{display:none!important}#scanPanel .scan-confirm-choice{background:#08714d;border-color:#27b985;font-weight:700}#scanPanel .scan-candidate.scan-chosen{background:#145b43;border:2px solid #68e4a6;outline:none!important}.scan-candidate-status{display:block;color:#a6f5c5;font-weight:bold}.scan-card.scan-selected{border-color:#68e4a6}.scan-gallery-tools{display:flex;flex-wrap:wrap;gap:6px}.scan-gallery-tools button{flex:1}.scan-alternatives{display:grid;gap:8px}.scan-preview{min-width:0;overflow-wrap:anywhere}
 #scanPanel .scan-candidate{padding:5px;font-size:10px;line-height:1.2;overflow-wrap:anywhere}
 .scan-candidate img{width:100%;height:72px;object-fit:contain;display:block}.scan-best{outline:2px solid #f4d576!important}.scan-best-caption{display:block;color:#f4d576;font-weight:700;font-size:12px}#scanPanel .scan-candidate{font-size:12px}
+#scanPanel .scan-missing-button{border-color:#d6a957;color:#ffe1a0}
+.scan-card.scan-missing{border:2px solid #d6a957}
+.scan-state{display:block;color:#ffdd97;font-weight:700;font-size:13px}
+.scan-state[hidden]{display:none!important}
+.scan-missing-list{margin:10px 0 14px;padding:12px;border:1px solid #6f6248;border-radius:10px;background:#1f2935}
+.scan-missing-list summary{color:#ffe0a0;font-weight:700;cursor:pointer}
+.scan-missing-item{display:grid;grid-template-columns:52px minmax(0,1fr) 32px;align-items:center;gap:8px;margin-top:8px;padding:8px;border:1px solid #536474;border-radius:8px}
+.scan-missing-item img,.scan-missing-item .scan-missing-placeholder{width:52px;height:52px;object-fit:contain;background:#d9ebda;border-radius:7px}
+.scan-missing-item .scan-missing-name{min-width:0;overflow-wrap:break-word;font-weight:600;line-height:1.3}
+.scan-missing-item .scan-missing-mode{display:block;color:#b9c9db;font-size:12px;font-weight:400;margin-top:4px}
+#scanPanel .scan-missing-item button{font-size:20px;line-height:1;width:32px;height:36px;padding:0;display:grid;place-items:center}
+.scan-card-top{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:center}
+.scan-card-top .scan-source{width:84px;height:84px}
+.scan-card-top .scan-details{display:contents}
+.scan-card-top .scan-input-row{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+#scanPanel .scan-input-row input{width:100%;font-size:16px}
+.scan-card.scan-selected .scan-best:not(.scan-chosen){outline:none!important}
+.scan-card.scan-selected .scan-best-caption{display:none}
+
+#scanMissingPrintBtn{width:100%;margin-top:10px}
 @media print{#scanOpen,#scanPanel{display:none!important}}
-</style></head><body><div id="pgoIntro" hidden role="dialog" aria-modal="true" aria-label="Pokédex GO openingsscherm"><div class="pgo-intro-dramatic-shadow" aria-hidden="true"></div><div class="pgo-intro-stage"><div class="pgo-blue-aura" aria-hidden="true"></div><div class="pgo-gold-aura" aria-hidden="true"></div><div class="pgo-finale-halo" aria-hidden="true"><div class="pgo-finale-core"></div><div class="pgo-finale-rays"></div></div><div class="pgo-finale-wave" style="--wave-delay:9.75s" aria-hidden="true"></div><div class="pgo-finale-wave" style="--wave-delay:10.4s" aria-hidden="true"></div><div class="pgo-deck-card pgo-deck-one" aria-hidden="true"><div class="pgo-deck-mini"><small>#025</small><img src="balloon-pikachu-art/025-okinawaballoons-normal.png" alt="" decoding="async"><b>Okinawa Pikachu</b></div><div class="pgo-deck-mini"><small>#133</small><img src="133-moon.png" alt="" decoding="async"><b>Moon Eevee</b></div><div class="pgo-deck-mini"><small>#068</small><img src="068-jacket.png" alt="" decoding="async"><b>Jacket Machamp</b></div><div class="pgo-deck-mini"><small>#025</small><img src="red-hat-pikachu-art/025-red-hat-normal.png" alt="" decoding="async"><b>Red's Hat Pikachu</b></div><img class="pgo-deck-logo" src="pokedex-go-wordmark-2026.webp" alt="Pokédex GO"><div class="pgo-deck-reverse" aria-hidden="true"><img src="pokedex-go-wordmark-2026.webp" alt=""></div><div class="pgo-blue-light" aria-hidden="true"></div></div><div class="pgo-deck-card pgo-deck-two" aria-hidden="true"><div class="pgo-deck-mini"><small>#134</small><img src="134-holiday.png" alt="" decoding="async"><b>Holiday Vaporeon</b></div><div class="pgo-deck-mini"><small>#135</small><img src="135-safari.png" alt="" decoding="async"><b>Safari Jolteon</b></div><div class="pgo-deck-mini"><small>#136</small><img src="136-holiday.png" alt="" decoding="async"><b>Holiday Flareon</b></div><div class="pgo-deck-mini"><small>#025</small><img src="balloon-pikachu-art/025-flying5th-normal.png" alt="" decoding="async"><b>Flying Pikachu 5</b></div><img class="pgo-deck-logo" src="pokedex-go-wordmark-2026.webp" alt="Pokédex GO"><div class="pgo-deck-reverse" aria-hidden="true"><img src="pokedex-go-wordmark-2026.webp" alt=""></div><div class="pgo-blue-light" aria-hidden="true"></div></div><div class="pgo-deck-card pgo-deck-gold" aria-hidden="true"><div class="pgo-deck-mini"><small>#025 ✨</small><img src="balloon-pikachu-art/025-flying-shiny.png" alt="" decoding="async"><b>Flying Pikachu</b></div><div class="pgo-deck-mini"><small>#094 ✨</small><img src="094-halloween-shiny.png" alt="" decoding="async"><b>Halloween Gengar</b></div><div class="pgo-deck-mini"><small>#026 ✨</small><img src="026-santa-shiny.png" alt="" decoding="async"><b>Santa Raichu</b></div><div class="pgo-deck-mini"><small>#133 ✨</small><img src="133-sun-shiny.png" alt="" decoding="async"><b>Sun Eevee</b></div><img class="pgo-deck-logo" src="pokedex-go-wordmark-2026.webp" alt="Pokédex GO"><div class="pgo-deck-shine"></div><span class="pgo-deck-spark" style="--sx:7%;--sy:5%;--ss:21px;--sd:10.05s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:96%;--sy:12%;--ss:30px;--sd:10.4s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:2%;--sy:43%;--ss:19px;--sd:10.6s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:100%;--sy:58%;--ss:27px;--sd:10.15s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:9%;--sy:96%;--ss:24px;--sd:10.45s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:91%;--sy:97%;--ss:28px;--sd:10.2s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:48%;--sy:3%;--ss:14px;--sd:10.5s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:53%;--sy:98%;--ss:19px;--sd:10.8s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:45%;--sy:35%;--ss:13px;--sd:10.65s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:80%;--sy:46%;--ss:15px;--sd:10.3s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:15%;--sy:53%;--ss:17px;--sd:10.9s" aria-hidden="true">✦</span></div><div class="pgo-finale-firework" aria-hidden="true"><span class="pgo-finale-star" style="--sx:102.0%;--sy:50.0%;--mx:64px;--my:0px;--ss:14px;--sd:10.03s">✧</span><span class="pgo-finale-star" style="--sx:109.8%;--sy:60.3%;--mx:63px;--my:15px;--ss:21px;--sd:10.32s">✦</span><span class="pgo-finale-star" style="--sx:114.7%;--sy:72.2%;--mx:59px;--my:29px;--ss:30px;--sd:10.61s">✦</span><span class="pgo-finale-star" style="--sx:93.2%;--sy:85.0%;--mx:53px;--my:42px;--ss:18px;--sd:10.90s">✦</span><span class="pgo-finale-star" style="--sx:93.1%;--sy:83.9%;--mx:45px;--my:53px;--ss:24px;--sd:11.19s">✧</span><span class="pgo-finale-star" style="--sx:88.9%;--sy:94.1%;--mx:36px;--my:62px;--ss:14px;--sd:11.48s">✦</span><span class="pgo-finale-star" style="--sx:69.9%;--sy:103.6%;--mx:24px;--my:69px;--ss:21px;--sd:11.77s">✦</span><span class="pgo-finale-star" style="--sx:61.9%;--sy:111.8%;--mx:12px;--my:74px;--ss:30px;--sd:12.06s">✦</span><span class="pgo-finale-star" style="--sx:50.0%;--sy:98.0%;--mx:0px;--my:75px;--ss:18px;--sd:10.15s">✧</span><span class="pgo-finale-star" style="--sx:39.9%;--sy:102.0%;--mx:-12px;--my:74px;--ss:24px;--sd:10.44s">✦</span><span class="pgo-finale-star" style="--sx:26.7%;--sy:103.6%;--mx:-24px;--my:69px;--ss:14px;--sd:10.73s">✦</span><span class="pgo-finale-star" style="--sx:11.1%;--sy:102.4%;--mx:-36px;--my:62px;--ss:21px;--sd:11.02s">✦</span><span class="pgo-finale-star" style="--sx:13.2%;--sy:83.9%;--mx:-45px;--my:53px;--ss:30px;--sd:11.31s">✧</span><span class="pgo-finale-star" style="--sx:-0.7%;--sy:79.4%;--mx:-53px;--my:42px;--ss:18px;--sd:11.60s">✦</span><span class="pgo-finale-star" style="--sx:-14.7%;--sy:72.2%;--mx:-59px;--my:29px;--ss:24px;--sd:11.89s">✦</span><span class="pgo-finale-star" style="--sx:-1.0%;--sy:62.3%;--mx:-63px;--my:15px;--ss:14px;--sd:12.18s">✦</span><span class="pgo-finale-star" style="--sx:-11.0%;--sy:50.0%;--mx:-64px;--my:0px;--ss:21px;--sd:10.27s">✧</span><span class="pgo-finale-star" style="--sx:-18.7%;--sy:39.7%;--mx:-63px;--my:-15px;--ss:30px;--sd:10.56s">✦</span><span class="pgo-finale-star" style="--sx:2.0%;--sy:27.8%;--mx:-59px;--my:-29px;--ss:18px;--sd:10.85s">✦</span><span class="pgo-finale-star" style="--sx:-0.7%;--sy:15.0%;--mx:-53px;--my:-42px;--ss:24px;--sd:11.14s">✦</span><span class="pgo-finale-star" style="--sx:0.5%;--sy:16.1%;--mx:-45px;--my:-53px;--ss:14px;--sd:11.43s">✧</span><span class="pgo-finale-star" style="--sx:21.1%;--sy:5.9%;--mx:-36px;--my:-62px;--ss:21px;--sd:11.72s">✦</span><span class="pgo-finale-star" style="--sx:26.7%;--sy:-3.6%;--mx:-24px;--my:-69px;--ss:30px;--sd:12.01s">✦</span><span class="pgo-finale-star" style="--sx:36.3%;--sy:-11.8%;--mx:-12px;--my:-74px;--ss:18px;--sd:12.30s">✦</span><span class="pgo-finale-star" style="--sx:50.0%;--sy:2.0%;--mx:-0px;--my:-75px;--ss:24px;--sd:10.39s">✧</span><span class="pgo-finale-star" style="--sx:61.9%;--sy:-2.0%;--mx:12px;--my:-74px;--ss:14px;--sd:10.68s">✦</span><span class="pgo-finale-star" style="--sx:76.8%;--sy:-3.6%;--mx:24px;--my:-69px;--ss:21px;--sd:10.97s">✦</span><span class="pgo-finale-star" style="--sx:78.9%;--sy:-2.4%;--mx:36px;--my:-62px;--ss:30px;--sd:11.26s">✦</span><span class="pgo-finale-star" style="--sx:93.1%;--sy:16.1%;--mx:45px;--my:-53px;--ss:18px;--sd:11.55s">✧</span><span class="pgo-finale-star" style="--sx:108.2%;--sy:20.6%;--mx:53px;--my:-42px;--ss:24px;--sd:11.84s">✦</span><span class="pgo-finale-star" style="--sx:98.0%;--sy:27.8%;--mx:59px;--my:-29px;--ss:14px;--sd:12.13s">✦</span><span class="pgo-finale-star" style="--sx:109.8%;--sy:37.7%;--mx:63px;--my:-15px;--ss:21px;--sd:12.42s">✦</span></div></div><div class="pgo-intro-progress" id="pgoIntroProgress" role="progressbar" aria-label="Voortgang openingsanimatie" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="pgo-intro-rail"><div class="pgo-intro-track"><div class="pgo-intro-fill"></div></div><img class="pgo-intro-runner" src="pikachu_running_animation_by_djspinja_dg7vq18.gif" alt="" aria-hidden="true"></div><div class="pgo-intro-progress-label"><span>Pokédex GO openen</span><span id="pgoIntroPercent">0%</span></div></div></div><script id="pgo-intro-script">(function(){const intro=document.getElementById('pgoIntro'),progress=document.getElementById('pgoIntroProgress'),label=document.getElementById('pgoIntroPercent');let timer,closeTimer,progressTimer,mergeTimer,flight,active=false,previousFocus=null;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');function lock(value){document.querySelectorAll('body > header,body > main').forEach(el=>{el.inert=value})}function percent(value){const n=Math.min(100,Math.max(0,Math.floor(value)));label.textContent=n+'%';progress.setAttribute('aria-valuenow',String(n))}function merge(){if(!active||reduced.matches)return;const from=intro.querySelector('.pgo-deck-gold .pgo-deck-logo'),to=document.querySelector('.hero-title-logo');if(!from||!to)return;const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();if(!a.width||!b.width||b.bottom<0||b.top>innerHeight)return;flight=document.createElement('img');flight.className='pgo-intro-flight';flight.src=from.src;flight.alt='';flight.setAttribute('aria-hidden','true');for(const [k,v] of Object.entries({sx:a.left,sy:a.top,sw:a.width,sh:a.height,tx:b.left,ty:b.top,tw:b.width,th:b.height}))flight.style.setProperty('--'+k,v+'px');intro.appendChild(flight);intro.classList.add('pgo-intro-merging')}function finish(){if(!active)return;active=false;clearTimeout(mergeTimer);clearTimeout(timer);clearInterval(progressTimer);percent(100);intro.classList.add('pgo-intro-closing');closeTimer=setTimeout(()=>{intro.hidden=true;intro.classList.remove('pgo-intro-active','pgo-intro-closing','pgo-intro-merging');flight?.remove();flight=null;document.documentElement.classList.remove('pgo-intro-running');lock(false);if(previousFocus&&previousFocus.isConnected&&previousFocus!==document.body){try{previousFocus.focus({preventScroll:true})}catch(e){}}},reduced.matches?0:430)}function start(){clearTimeout(mergeTimer);flight?.remove();flight=null;clearTimeout(timer);clearTimeout(closeTimer);clearInterval(progressTimer);previousFocus=document.activeElement;intro.classList.remove('pgo-intro-active','pgo-intro-closing','pgo-intro-merging');intro.hidden=false;document.documentElement.classList.add('pgo-intro-running');percent(0);void intro.offsetWidth;intro.classList.add('pgo-intro-active');active=true;lock(true);const duration=reduced.matches?450:14570;const started=performance.now();progressTimer=setInterval(()=>percent((performance.now()-started)/duration*100),90);if(!reduced.matches)mergeTimer=setTimeout(merge,13250);timer=setTimeout(finish,duration)}document.addEventListener('keydown',e=>{if(active&&e.key==='Escape'){e.preventDefault();finish()}});document.addEventListener('DOMContentLoaded',()=>{if(active)lock(true)});window.startPokedexIntro=start;start()})();</script><header><div class="hero-banner-frame"><img class="hero-banner" src="pokedex_go_banner_hersteld.png" alt="Pokédex GO met Eevee en Pikachu"><span class="hero-title-cover" aria-hidden="true"></span><img class="hero-title-logo" src="pokedex-go-wordmark-2026.webp" alt=""></div></header><main class="wrap"><section class="stats"><div class="stat"><b id="have">0</b><small>Gevangen</small></div><div class="stat"><b id="miss">0</b><small>Ontbrekend</small></div><div class="stat"><b id="copies">0</b><small>Exemplaren</small></div></section><div class="tabs"><button data-tab="all" class="active">Alle Pokémon</button><button data-tab="owned">Mijn verzameling</button><div class="wanted-print-row"><button data-tab="missing">Wanted List</button><button type="button" id="print" aria-label="Wanted List afdrukken" title="Wanted List afdrukken">🖨️</button><button type="button" id="printSubforms" aria-label="Subvormen afdrukken" title="Subvormen afdrukken">🖨️ Subvormen</button></div></div><input id="search" placeholder="Zoek op naam of nummer"><button type="button" id="sideMenuOpen" class="side-menu-open" aria-controls="sideMenu" aria-expanded="false">☰ Menu <span id="sideMenuSelection"></span></button><button type="button" id="scanOpen" class="scan-open" aria-controls="scanPanel" aria-expanded="false">📸 Scan mijn verzameling</button>
+
+</style></head><body><div id="pgoIntro" hidden role="dialog" aria-modal="true" aria-label="Pokédex GO openingsscherm"><div class="pgo-intro-dramatic-shadow" aria-hidden="true"></div><div class="pgo-intro-stage"><div class="pgo-blue-aura" aria-hidden="true"></div><div class="pgo-gold-aura" aria-hidden="true"></div><div class="pgo-finale-halo" aria-hidden="true"><div class="pgo-finale-core"></div><div class="pgo-finale-rays"></div></div><div class="pgo-finale-wave" style="--wave-delay:9.75s" aria-hidden="true"></div><div class="pgo-finale-wave" style="--wave-delay:10.4s" aria-hidden="true"></div><div class="pgo-deck-card pgo-deck-one" aria-hidden="true"><div class="pgo-deck-mini"><small>#025</small><img src="balloon-pikachu-art/025-okinawaballoons-normal.png" alt="" decoding="async"><b>Okinawa Pikachu</b></div><div class="pgo-deck-mini"><small>#133</small><img src="133-moon.png" alt="" decoding="async"><b>Moon Eevee</b></div><div class="pgo-deck-mini"><small>#068</small><img src="068-jacket.png" alt="" decoding="async"><b>Jacket Machamp</b></div><div class="pgo-deck-mini"><small>#025</small><img src="red-hat-pikachu-art/025-red-hat-normal.png" alt="" decoding="async"><b>Red's Hat Pikachu</b></div><img class="pgo-deck-logo" src="pokedex-go-wordmark-2026.webp" alt="Pokédex GO"><div class="pgo-deck-reverse" aria-hidden="true"><img src="pokedex-go-wordmark-2026.webp" alt=""></div><div class="pgo-blue-light" aria-hidden="true"></div></div><div class="pgo-deck-card pgo-deck-two" aria-hidden="true"><div class="pgo-deck-mini"><small>#134</small><img src="134-holiday.png" alt="" decoding="async"><b>Holiday Vaporeon</b></div><div class="pgo-deck-mini"><small>#135</small><img src="135-safari.png" alt="" decoding="async"><b>Safari Jolteon</b></div><div class="pgo-deck-mini"><small>#136</small><img src="136-holiday.png" alt="" decoding="async"><b>Holiday Flareon</b></div><div class="pgo-deck-mini"><small>#025</small><img src="balloon-pikachu-art/025-flying5th-normal.png" alt="" decoding="async"><b>Flying Pikachu 5</b></div><img class="pgo-deck-logo" src="pokedex-go-wordmark-2026.webp" alt="Pokédex GO"><div class="pgo-deck-reverse" aria-hidden="true"><img src="pokedex-go-wordmark-2026.webp" alt=""></div><div class="pgo-blue-light" aria-hidden="true"></div></div><div class="pgo-deck-card pgo-deck-gold" aria-hidden="true"><div class="pgo-deck-mini"><small>#025 ✨</small><img src="balloon-pikachu-art/025-flying-shiny.png" alt="" decoding="async"><b>Flying Pikachu</b></div><div class="pgo-deck-mini"><small>#094 ✨</small><img src="094-halloween-shiny.png" alt="" decoding="async"><b>Halloween Gengar</b></div><div class="pgo-deck-mini"><small>#026 ✨</small><img src="026-santa-shiny.png" alt="" decoding="async"><b>Santa Raichu</b></div><div class="pgo-deck-mini"><small>#133 ✨</small><img src="133-sun-shiny.png" alt="" decoding="async"><b>Sun Eevee</b></div><img class="pgo-deck-logo" src="pokedex-go-wordmark-2026.webp" alt="Pokédex GO"><div class="pgo-deck-shine"></div><span class="pgo-deck-spark" style="--sx:7%;--sy:5%;--ss:21px;--sd:10.05s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:96%;--sy:12%;--ss:30px;--sd:10.4s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:2%;--sy:43%;--ss:19px;--sd:10.6s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:100%;--sy:58%;--ss:27px;--sd:10.15s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:9%;--sy:96%;--ss:24px;--sd:10.45s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:91%;--sy:97%;--ss:28px;--sd:10.2s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:48%;--sy:3%;--ss:14px;--sd:10.5s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:53%;--sy:98%;--ss:19px;--sd:10.8s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:45%;--sy:35%;--ss:13px;--sd:10.65s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:80%;--sy:46%;--ss:15px;--sd:10.3s" aria-hidden="true">✦</span><span class="pgo-deck-spark" style="--sx:15%;--sy:53%;--ss:17px;--sd:10.9s" aria-hidden="true">✦</span></div><div class="pgo-finale-firework" aria-hidden="true"><span class="pgo-finale-star" style="--sx:102.0%;--sy:50.0%;--mx:64px;--my:0px;--ss:14px;--sd:10.03s">✧</span><span class="pgo-finale-star" style="--sx:109.8%;--sy:60.3%;--mx:63px;--my:15px;--ss:21px;--sd:10.32s">✦</span><span class="pgo-finale-star" style="--sx:114.7%;--sy:72.2%;--mx:59px;--my:29px;--ss:30px;--sd:10.61s">✦</span><span class="pgo-finale-star" style="--sx:93.2%;--sy:85.0%;--mx:53px;--my:42px;--ss:18px;--sd:10.90s">✦</span><span class="pgo-finale-star" style="--sx:93.1%;--sy:83.9%;--mx:45px;--my:53px;--ss:24px;--sd:11.19s">✧</span><span class="pgo-finale-star" style="--sx:88.9%;--sy:94.1%;--mx:36px;--my:62px;--ss:14px;--sd:11.48s">✦</span><span class="pgo-finale-star" style="--sx:69.9%;--sy:103.6%;--mx:24px;--my:69px;--ss:21px;--sd:11.77s">✦</span><span class="pgo-finale-star" style="--sx:61.9%;--sy:111.8%;--mx:12px;--my:74px;--ss:30px;--sd:12.06s">✦</span><span class="pgo-finale-star" style="--sx:50.0%;--sy:98.0%;--mx:0px;--my:75px;--ss:18px;--sd:10.15s">✧</span><span class="pgo-finale-star" style="--sx:39.9%;--sy:102.0%;--mx:-12px;--my:74px;--ss:24px;--sd:10.44s">✦</span><span class="pgo-finale-star" style="--sx:26.7%;--sy:103.6%;--mx:-24px;--my:69px;--ss:14px;--sd:10.73s">✦</span><span class="pgo-finale-star" style="--sx:11.1%;--sy:102.4%;--mx:-36px;--my:62px;--ss:21px;--sd:11.02s">✦</span><span class="pgo-finale-star" style="--sx:13.2%;--sy:83.9%;--mx:-45px;--my:53px;--ss:30px;--sd:11.31s">✧</span><span class="pgo-finale-star" style="--sx:-0.7%;--sy:79.4%;--mx:-53px;--my:42px;--ss:18px;--sd:11.60s">✦</span><span class="pgo-finale-star" style="--sx:-14.7%;--sy:72.2%;--mx:-59px;--my:29px;--ss:24px;--sd:11.89s">✦</span><span class="pgo-finale-star" style="--sx:-1.0%;--sy:62.3%;--mx:-63px;--my:15px;--ss:14px;--sd:12.18s">✦</span><span class="pgo-finale-star" style="--sx:-11.0%;--sy:50.0%;--mx:-64px;--my:0px;--ss:21px;--sd:10.27s">✧</span><span class="pgo-finale-star" style="--sx:-18.7%;--sy:39.7%;--mx:-63px;--my:-15px;--ss:30px;--sd:10.56s">✦</span><span class="pgo-finale-star" style="--sx:2.0%;--sy:27.8%;--mx:-59px;--my:-29px;--ss:18px;--sd:10.85s">✦</span><span class="pgo-finale-star" style="--sx:-0.7%;--sy:15.0%;--mx:-53px;--my:-42px;--ss:24px;--sd:11.14s">✦</span><span class="pgo-finale-star" style="--sx:0.5%;--sy:16.1%;--mx:-45px;--my:-53px;--ss:14px;--sd:11.43s">✧</span><span class="pgo-finale-star" style="--sx:21.1%;--sy:5.9%;--mx:-36px;--my:-62px;--ss:21px;--sd:11.72s">✦</span><span class="pgo-finale-star" style="--sx:26.7%;--sy:-3.6%;--mx:-24px;--my:-69px;--ss:30px;--sd:12.01s">✦</span><span class="pgo-finale-star" style="--sx:36.3%;--sy:-11.8%;--mx:-12px;--my:-74px;--ss:18px;--sd:12.30s">✦</span><span class="pgo-finale-star" style="--sx:50.0%;--sy:2.0%;--mx:-0px;--my:-75px;--ss:24px;--sd:10.39s">✧</span><span class="pgo-finale-star" style="--sx:61.9%;--sy:-2.0%;--mx:12px;--my:-74px;--ss:14px;--sd:10.68s">✦</span><span class="pgo-finale-star" style="--sx:76.8%;--sy:-3.6%;--mx:24px;--my:-69px;--ss:21px;--sd:10.97s">✦</span><span class="pgo-finale-star" style="--sx:78.9%;--sy:-2.4%;--mx:36px;--my:-62px;--ss:30px;--sd:11.26s">✦</span><span class="pgo-finale-star" style="--sx:93.1%;--sy:16.1%;--mx:45px;--my:-53px;--ss:18px;--sd:11.55s">✧</span><span class="pgo-finale-star" style="--sx:108.2%;--sy:20.6%;--mx:53px;--my:-42px;--ss:24px;--sd:11.84s">✦</span><span class="pgo-finale-star" style="--sx:98.0%;--sy:27.8%;--mx:59px;--my:-29px;--ss:14px;--sd:12.13s">✦</span><span class="pgo-finale-star" style="--sx:109.8%;--sy:37.7%;--mx:63px;--my:-15px;--ss:21px;--sd:12.42s">✦</span></div></div><div class="pgo-intro-progress" id="pgoIntroProgress" role="progressbar" aria-label="Voortgang openingsanimatie" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="pgo-intro-rail"><div class="pgo-intro-track"><div class="pgo-intro-fill"></div></div><img class="pgo-intro-runner" src="pikachu_running_animation_by_djspinja_dg7vq18.gif" alt="" aria-hidden="true"></div><div class="pgo-intro-progress-label"><span>Pokédex GO openen</span><span id="pgoIntroPercent">0%</span></div></div></div><script id="pgo-intro-script">(function(){const intro=document.getElementById('pgoIntro'),progress=document.getElementById('pgoIntroProgress'),label=document.getElementById('pgoIntroPercent');let timer,closeTimer,progressTimer,mergeTimer,flight,active=false,previousFocus=null;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');function lock(value){document.querySelectorAll('body > header,body > main').forEach(el=>{el.inert=value})}function percent(value){const n=Math.min(100,Math.max(0,Math.floor(value)));label.textContent=n+'%';progress.setAttribute('aria-valuenow',String(n))}function merge(){if(!active||reduced.matches)return;const from=intro.querySelector('.pgo-deck-gold .pgo-deck-logo'),to=document.querySelector('.hero-title-logo');if(!from||!to)return;const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();if(!a.width||!b.width||b.bottom<0||b.top>innerHeight)return;flight=document.createElement('img');flight.className='pgo-intro-flight';flight.src=from.src;flight.alt='';flight.setAttribute('aria-hidden','true');for(const [k,v] of Object.entries({sx:a.left,sy:a.top,sw:a.width,sh:a.height,tx:b.left,ty:b.top,tw:b.width,th:b.height}))flight.style.setProperty('--'+k,v+'px');intro.appendChild(flight);intro.classList.add('pgo-intro-merging')}function finish(){if(!active)return;active=false;clearTimeout(mergeTimer);clearTimeout(timer);clearInterval(progressTimer);percent(100);intro.classList.add('pgo-intro-closing');closeTimer=setTimeout(()=>{intro.hidden=true;intro.classList.remove('pgo-intro-active','pgo-intro-closing','pgo-intro-merging');flight?.remove();flight=null;document.documentElement.classList.remove('pgo-intro-running');lock(false);if(previousFocus&&previousFocus.isConnected&&previousFocus!==document.body){try{previousFocus.focus({preventScroll:true})}catch(e){}}},reduced.matches?0:430)}function start(){clearTimeout(mergeTimer);flight?.remove();flight=null;clearTimeout(timer);clearTimeout(closeTimer);clearInterval(progressTimer);previousFocus=document.activeElement;intro.classList.remove('pgo-intro-active','pgo-intro-closing','pgo-intro-merging');intro.hidden=false;document.documentElement.classList.add('pgo-intro-running');percent(0);void intro.offsetWidth;intro.classList.add('pgo-intro-active');active=true;lock(true);const duration=reduced.matches?450:14570;const started=performance.now();progressTimer=setInterval(()=>percent((performance.now()-started)/duration*100),90);if(!reduced.matches)mergeTimer=setTimeout(merge,13250);timer=setTimeout(finish,duration)}document.addEventListener('keydown',e=>{if(active&&e.key==='Escape'){e.preventDefault();finish()}});document.addEventListener('DOMContentLoaded',()=>{if(active)lock(true)});window.startPokedexIntro=start;start()})();</script><header><div class="hero-banner-frame"><img class="hero-banner" src="pokedex_go_banner_hersteld.png" alt="Pokédex GO met Eevee en Pikachu"><span class="hero-title-cover" aria-hidden="true"></span><img class="hero-title-logo" src="pokedex-go-wordmark-2026.webp" alt=""></div></header><main class="wrap"><section class="stats"><div class="stat"><b id="have">0</b><small>Gevangen</small></div><div class="stat"><b id="miss">0</b><small>Ontbrekend</small></div><div class="stat"><b id="copies">0</b><small>Exemplaren</small></div></section><div class="tabs"><button data-tab="all" class="active">Alle Pokémon</button><button data-tab="owned">Mijn verzameling</button><div class="wanted-print-row"><button data-tab="missing">Wanted List</button><button type="button" id="print" aria-label="Wanted List afdrukken" title="Wanted List afdrukken">🖨️</button><button type="button" id="printSubforms" aria-label="Subvormen afdrukken" title="Subvormen afdrukken">🖨️ Subvormen</button></div></div><input id="search" placeholder="Zoek op naam of nummer"><button type="button" id="sideMenuOpen" class="side-menu-open" aria-controls="sideMenu" aria-expanded="false">☰ Menu <span id="sideMenuSelection"></span></button>
 <section id="scanPanel" hidden aria-label="Screenshotscanner">
  <div class="scan-heading"><h2>📸 Scan mijn verzameling</h2><button type="button" id="scanClose" aria-label="Scanner sluiten">✕</button></div>
  <label for="scanFiles">Kies één of meer Pokémon GO-screenshots</label>
@@ -262,9 +283,9 @@ html.pgo-intro-running:has(#pgoIntro.pgo-intro-merging:not(.pgo-intro-closing)) 
  <div class="scan-actions"><button type="button" id="scanStart">📸 Start scan</button><button type="button" id="scanManual">+ Handmatig</button></div>
  <p class="scan-muted">Gebruik de Pokémon-lijst met drie kolommen. De scan leest namen en vergelijkt kostuumafbeeldingen automatisch. Controleer het voorgestelde kaartje. Er wordt niets automatisch uitgevinkt.</p>
  <p id="scanStatus" role="status" aria-live="polite">Kies een screenshot om te beginnen.</p>
- <datalist id="scanNames"></datalist><div id="scanResults"></div>
+ <details id="scanMissingPanel" class="scan-missing-list"><summary id="scanMissingSummary">⚠️ Ontbreekt in Dex (0)</summary><button type="button" id="scanMissingPrintBtn" disabled>🖨️ Lijst afdrukken</button><div id="scanMissingItems"></div></details><datalist id="scanNames"></datalist><div id="scanResults"></div>
  <div class="scan-footer"><span id="scanCount">0 geselecteerd</span><button type="button" id="scanApply" disabled>✓ Bevestig en aanvinken</button><button type="button" id="scanClear">Wissen</button><button type="button" id="scanDone">Klaar · inklappen</button></div>
-</section><div id="sideMenuShade" class="side-menu-shade" hidden></div><aside id="sideMenu" class="side-menu" aria-label="Pokédex menu" aria-hidden="true"><div class="side-menu-heading"><strong>☰ Pokédex-menu</strong><button type="button" id="sideMenuClose" aria-label="Menu sluiten">✕</button></div><details class="region-picker category-picker" id="shinyCatalogPicker"><summary id="shinyCatalogPickerLabel">✨ Shiny-verzamellijst <span class="region-picker-chevron">⌄</span></summary><div id="shinyCatalogPickerOptions" class="region-picker-options"></div></details><select id="shinyCatalog" style="display:none" aria-label="Shiny-verzamellijst"><option value="off">✨ Shiny-lijst: uit</option><option value="ordinary">✨ Shiny</option><option value="costume">✨ Shiny – kostuum</option><option value="mega">✨ Shiny – Mega</option><option value="gigantamax">✨ Shiny – Gigantamax</option><option value="shadow">✨ Shiny – Shadow</option></select><details class="region-picker category-picker" id="variantFilterPicker"><summary id="variantFilterPickerLabel">🗂️ Categorieën <span class="region-picker-chevron">⌄</span></summary><div id="variantFilterPickerOptions" class="region-picker-options"></div></details><select id="variantFilter" style="display:none" aria-label="Categorie"><option value="all">Alle categorieën</option><option value="base">Basissoorten</option><option value="regional">Regionale vormen</option><option value="costume">Kostuums</option><option value="mega">Megamax – alle</option><option value="mega-shiny">Megamax – Shiny</option><option value="mega-normal">Megamax – gewoon</option><option value="gigantamax">Gigantamax – alle</option><option value="gigantamax-shiny">Gigantamax – Shiny</option><option value="gigantamax-normal">Gigantamax – gewoon</option><option value="shadow">Shadow – alle</option><option value="shadow-shiny">Shadow – Shiny</option><option value="shadow-normal">Shadow – gewoon</option><option value="background">Pokémon met achtergrond</option></select><details class="region-picker" id="regionPicker"><summary id="regionPickerLabel">🌍 Alle regio’s <span class="region-picker-chevron">⌄</span></summary><div id="regionPickerOptions" class="region-picker-options"></div></details><div class="hundo-filter-bar"><label><input type="checkbox" id="hundoOnly"> 💯 Toon alleen 100% Pokémon</label><small>Werkt binnen de gekozen Shiny-lijst, categorie en regio</small></div><select id="regionFilter" aria-label="Pokémon-regio" style="display:none"><option value="all">Alle regio’s</option><option value="Kanto">Kanto (#001–151)</option><option value="Johto">Johto (#152–251)</option><option value="Hoenn">Hoenn (#252–386)</option><option value="Sinnoh">Sinnoh (#387–493)</option><option value="Unova">Unova (#494–649)</option><option value="Kalos">Kalos (#650–721)</option><option value="Alola">Alola (#722–809)</option><option value="Galar">Galar (#810–905)</option><option value="Hisui">Hisui (regionale vormen)</option><option value="Paldea">Paldea (#906–1025)</option></select><div class="actions"><button id="addBackground">＋ Pokémon met achtergrond toevoegen</button></div><div class="actions"><a href="./achtergronden.html" style="display:inline-block;background:#24364d;color:#f5d77d;text-decoration:none;border:1px solid #71849b;border-radius:12px;padding:12px 16px;font-weight:700">🌍 Bekijk alle Pokémon-achtergronden</a></div><div class="actions compact-tools" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0"><button id="backup">⬇ Back-up</button><button id="restore">⬆ Herstellen</button><input type="file" id="file" accept=".json" hidden></div><details id="syncPanel" style="margin:12px 0;padding:12px;border:1px solid #41516a;border-radius:12px"><summary>🔄 Synchroniseren tussen apparaten</summary>
+</section><div id="sideMenuShade" class="side-menu-shade" hidden></div><aside id="sideMenu" class="side-menu" aria-label="Pokédex menu" aria-hidden="true"><div class="side-menu-heading"><strong>☰ Pokédex-menu</strong><button type="button" id="sideMenuClose" aria-label="Menu sluiten">✕</button></div><button type="button" id="scanOpen" class="scan-open" aria-controls="scanPanel" aria-expanded="false">📸 Scan mijn verzameling</button><details class="region-picker category-picker" id="shinyCatalogPicker"><summary id="shinyCatalogPickerLabel">✨ Shiny-verzamellijst <span class="region-picker-chevron">⌄</span></summary><div id="shinyCatalogPickerOptions" class="region-picker-options"></div></details><select id="shinyCatalog" style="display:none" aria-label="Shiny-verzamellijst"><option value="off">✨ Shiny-lijst: uit</option><option value="ordinary">✨ Shiny</option><option value="costume">✨ Shiny – kostuum</option><option value="mega">✨ Shiny – Mega</option><option value="gigantamax">✨ Shiny – Gigantamax</option><option value="shadow">✨ Shiny – Shadow</option></select><details class="region-picker category-picker" id="variantFilterPicker"><summary id="variantFilterPickerLabel">🗂️ Categorieën <span class="region-picker-chevron">⌄</span></summary><div id="variantFilterPickerOptions" class="region-picker-options"></div></details><select id="variantFilter" style="display:none" aria-label="Categorie"><option value="all">Alle categorieën</option><option value="base">Basissoorten</option><option value="regional">Regionale vormen</option><option value="costume">Kostuums</option><option value="mega">Megamax – alle</option><option value="mega-shiny">Megamax – Shiny</option><option value="mega-normal">Megamax – gewoon</option><option value="gigantamax">Gigantamax – alle</option><option value="gigantamax-shiny">Gigantamax – Shiny</option><option value="gigantamax-normal">Gigantamax – gewoon</option><option value="shadow">Shadow – alle</option><option value="shadow-shiny">Shadow – Shiny</option><option value="shadow-normal">Shadow – gewoon</option><option value="background">Pokémon met achtergrond</option></select><details class="region-picker" id="regionPicker"><summary id="regionPickerLabel">🌍 Alle regio’s <span class="region-picker-chevron">⌄</span></summary><div id="regionPickerOptions" class="region-picker-options"></div></details><div class="hundo-filter-bar"><label><input type="checkbox" id="hundoOnly"> 💯 Toon alleen 100% Pokémon</label><small>Werkt binnen de gekozen Shiny-lijst, categorie en regio</small></div><select id="regionFilter" aria-label="Pokémon-regio" style="display:none"><option value="all">Alle regio’s</option><option value="Kanto">Kanto (#001–151)</option><option value="Johto">Johto (#152–251)</option><option value="Hoenn">Hoenn (#252–386)</option><option value="Sinnoh">Sinnoh (#387–493)</option><option value="Unova">Unova (#494–649)</option><option value="Kalos">Kalos (#650–721)</option><option value="Alola">Alola (#722–809)</option><option value="Galar">Galar (#810–905)</option><option value="Hisui">Hisui (regionale vormen)</option><option value="Paldea">Paldea (#906–1025)</option></select><div class="actions"><button id="addBackground">＋ Pokémon met achtergrond toevoegen</button></div><div class="actions"><a href="./achtergronden.html" style="display:inline-block;background:#24364d;color:#f5d77d;text-decoration:none;border:1px solid #71849b;border-radius:12px;padding:12px 16px;font-weight:700">🌍 Bekijk alle Pokémon-achtergronden</a></div><div class="actions compact-tools" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0"><button id="backup">⬇ Back-up</button><button id="restore">⬆ Herstellen</button><input type="file" id="file" accept=".json" hidden></div><details id="syncPanel" style="margin:12px 0;padding:12px;border:1px solid #41516a;border-radius:12px"><summary>🔄 Synchroniseren tussen apparaten</summary>
 <p id="syncStatus" role="status" aria-live="polite">Synchronisatie laden…</p>
 <p class="note">Dezelfde verzameling op je telefoon en computer. Wijzigingen worden tijdens gebruik elke 15 seconden bijgewerkt. Offline wijzigingen worden later verstuurd. Wordt dezelfde Pokémon op beide apparaten aangepast, dan geldt de laatst gesynchroniseerde wijziging.</p>
 <div class="actions"><button id="syncNow">Nu synchroniseren</button><button id="syncShowCode">Koppelcode tonen</button><button id="syncDisconnect">Koppeling verbreken</button></div>
@@ -980,14 +1001,50 @@ const byId=id=>document.getElementById(id);
 const panel=byId('scanPanel'),open=byId('scanOpen'),fileInput=byId('scanFiles'),modeInput=byId('scanMode'),hundoInput=byId('scanHundo'),status=byId('scanStatus'),results=byId('scanResults'),apply=byId('scanApply'),start=byId('scanStart');
 const grouped=new Set([201,327,666,669,676,774]);
 let entries=[],busy=false,loader=null,sequence=0;
+const scanMissingKey='pokedex_scan_missing_v1';
+let scanMissing=[];try{const data=JSON.parse(localStorage.getItem(scanMissingKey)||'[]');if(Array.isArray(data))scanMissing=data.filter(x=>x&&typeof x.id==='string'&&typeof x.label==='string')}catch(e){}
+function storeMissing(next){
+ try{localStorage.setItem(scanMissingKey,JSON.stringify(next));scanMissing=next;return true}
+ catch(e){alert('De lijst ontbrekende Pokémon kon niet worden opgeslagen. Maak eerst ruimte of verwijder een oude melding.');return false}
+}
+function renderMissing(){
+ const host=byId('scanMissingItems');host.replaceChildren();
+ byId('scanMissingSummary').textContent='⚠️ Ontbreekt in Dex ('+scanMissing.length+')';
+ byId('scanMissingPrintBtn').disabled=!scanMissing.length;
+ if(!scanMissing.length){host.append(create('p','scan-muted','Nog niets gemeld.'));return}
+ for(const item of scanMissing){
+  const row=create('div','scan-missing-item');
+  if(item.thumb&&/^data:image\/(?:jpeg|png|webp);base64,/.test(item.thumb)){const image=create('img');image.src=item.thumb;image.alt='Uit screenshot';row.append(image)}else{row.append(create('div','scan-missing-placeholder'))}
+  const name=create('div','scan-missing-name',item.label);
+  if(item.mode==='shiny'||item.mode==='normal')name.append(create('small','scan-missing-mode',item.mode==='shiny'?'Shiny':'Gewoon'));
+  row.append(name);
+  const remove=create('button','','×');remove.type='button';remove.setAttribute('aria-label','Verwijder melding '+item.label);remove.title='Melding verwijderen';remove.onclick=()=>{
+   if(!storeMissing(scanMissing.filter(x=>x.id!==item.id)))return;
+   const active=entries.find(x=>x.missingId===item.id);if(active){active.missingId=null;active.repaint?.()}
+   renderMissing();
+  };row.append(remove);host.append(row);
+ }
+}
+
+function printMissingList(){
+ if(!scanMissing.length)return;
+ const url=new URL('ontbreekt-afdrukken.html',location.href);
+ const tab=window.open(url.href,'_blank');
+ if(tab){try{tab.opener=null}catch(e){}return}
+ if((busy||entries.some(e=>!e.missingId))&&!confirm('Er zijn nog onbevestigde scanresultaten. Open de afdrukpagina toch? Bevestig eerst om ze niet te verliezen.'))return;
+ location.assign(url.href);
+}
+byId('scanMissingPrintBtn').onclick=printMissingList;
 const clean=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
-const nameOf=x=>String(x.name||'').replace(/\s*\((?:shiny|gewoon|normaal|niet-shiny)\)$/i,'');
+const scanFallbackNames={169:'Crobat',714:'Noibat',715:'Noivern',722:'Rowlet',723:'Dartrix',724:'Decidueye',737:'Charjabug'};
+const scannerName=x=>/^Pokémon #/.test(x.name||'')?(scanFallbackNames[x.id]||x.name):x.name;
+const nameOf=x=>String(scannerName(x)||'').replace(/\s*\((?:shiny|gewoon|normaal|niet-shiny)\)$/i,'');
 function dexOf(x){return Number(x.dex||x.id)}
 function isBase(x){return typeof x.id==='number'&&!x.kind&&!x.form}
-function catalog(){return rows.filter(isBase).filter(x=>!/^Pokémon #/.test(x.name))}
+function catalog(){return rows.filter(isBase).map(x=>({...x,name:scannerName(x)})).filter(x=>!/^Pokémon #/.test(x.name))}
 function lookup(value){
  const raw=String(value||'').trim(),n=raw.match(/^#?(\d{1,4})$/);
- if(n){const row=rows.find(x=>isBase(x)&&x.id===Number(n[1]));return row?{dex:row.id,name:row.name,exact:true}:null}
+ if(n){const row=rows.find(x=>isBase(x)&&x.id===Number(n[1]));return row?{dex:row.id,name:scannerName(row),exact:true}:null}
  const str=clean(raw);if(str.length<3)return null;
  let best=null,second=Infinity;
  for(const x of catalog()){
@@ -1033,7 +1090,7 @@ function updateCount(){const n=entries.filter(e=>e.selected&&e.option).length;by
 function create(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function addEntry(data){
  const match=lookup(data.raw);
- const e={id:++sequence,raw:data.raw||'',dex:match?.dex??null,exact:!!match?.exact,mode:data.mode||'both',hundo:data.hundo,thumb:data.thumb||'',sprite:data.sprite||'',wideSprite:data.wideSprite||'',selected:false,option:null};
+ const e={id:++sequence,raw:data.raw||'',dex:match?.dex??null,exact:!!match?.exact,mode:data.mode||'both',hundo:data.hundo,thumb:data.thumb||'',sprite:data.sprite||'',wideSprite:data.wideSprite||'',selected:false,option:null,missingId:null};
  entries.push(e);buildEntry(e);return e;
 }
 function buildEntry(e){
@@ -1041,7 +1098,7 @@ function buildEntry(e){
  const top=create('div','scan-card-top'),img=create('img','scan-source');img.alt='Pokémon uit screenshot';
  if(e.thumb){img.src=e.thumb;top.append(img)}else top.append(create('div','scan-source scan-source-empty','Handmatig'));
  const details=create('div','scan-details'),raw=create('small','scan-muted',e.raw?'Gelezen: '+e.raw:'Naam niet herkend');
- const input=create('input','scan-input');input.placeholder='Naam of #nummer';input.value=e.dex?(rows.find(x=>isBase(x)&&x.id===e.dex)?.name||'#'+e.dex):'';input.setAttribute('list','scanNames');input.setAttribute('aria-label','Andere Pokémonnaam of nummer zoeken');
+ const input=create('input','scan-input');input.placeholder='Pokémonnaam of #nummer';input.value=e.dex?(scannerName(rows.find(x=>isBase(x)&&x.id===e.dex)||{})||'#'+e.dex):'';input.setAttribute('list','scanNames');input.setAttribute('aria-label','Andere Pokémonnaam of nummer zoeken');
  const find=create('button','','Zoek');find.type='button';const line=create('div','scan-input-row');line.append(input,find);details.append(raw,line);top.append(details);card.append(top);
  const form=create('div','scan-form'),mode=create('select');mode.setAttribute('aria-label','Gewoon of shiny');
  for(const [v,label] of [['both','Gewoon én shiny'],['normal','Gewoon'],['shiny','Shiny']]){const o=create('option','',label);o.value=v;mode.append(o)}mode.value=e.mode;
@@ -1054,10 +1111,32 @@ function buildEntry(e){
  const mark=create('label','scan-check'),check=create('input');check.type='checkbox';mark.append(check,document.createTextNode(' Geselecteerd voor je Pokédex'));
  const hund=create('label','scan-check'),hc=create('input');hc.type='checkbox';hc.checked=e.hundo;hund.append(hc,document.createTextNode(' 💯 100% IV'));
  const remove=create('button','scan-remove','Verwijderen');remove.type='button';
- const controls=create('div','scan-controls');controls.append(mark,hund,remove);form.append(mode,select,preview,use,hint,controls,tools,suggestions,gallery);card.append(form);results.append(card);
- let opts=[],suggestVersion=0,allOpen=false;
+ const missing=create('button','scan-missing-button','⚠ Ontbreekt in Dex');missing.type='button';
+ const state=create('small','scan-state');state.hidden=true;
+ const controls=create('div','scan-controls');controls.append(mark,hund,remove);
+ form.append(mode,select,preview,use,hint,state,controls,tools,missing,suggestions,gallery);card.append(form);results.append(card);
+ let opts=[],suggestVersion=0,allOpen=false,rankNotice=null,rankLabel='',rankedOptions=[];
+ function removeMissing(){
+  if(!e.missingId)return true;
+  if(!storeMissing(scanMissing.filter(x=>x.id!==e.missingId)))return false;
+  e.missingId=null;renderMissing();return true;
+ }
+ missing.onclick=()=>{
+  if(e.missingId){if(removeMissing())paintSelection();return}
+  if(!confirm('Heb je gecontroleerd dat de juiste vorm niet in de Dex staat? Bewaar deze melding zonder een Pokémon aan te vinken.'))return;
+  const label=(input.value.trim()||e.raw||'Onbekende Pokémon').slice(0,100);
+  const id='missing-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);
+  const record={id,label,mode:e.mode,thumb:e.thumb&&e.thumb.length<=40000?e.thumb:''};
+  if(!storeMissing([...scanMissing,record]))return;
+  e.missingId=id;e.option=null;e.selected=false;select.value='';showPreview();collapseVariants();renderMissing();
+ };
+ e.repaint=()=>paintSelection();
  function paintSelection(){
-  check.checked=!!e.selected;check.disabled=!e.option;card.classList.toggle('scan-selected',!!e.selected);
+  check.checked=!!e.selected;check.disabled=!e.option||!!e.missingId;card.classList.toggle('scan-selected',!!e.selected);card.classList.toggle('scan-missing',!!e.missingId);
+  missing.textContent=e.missingId?'✓ Gemeld · ongedaan maken':'⚠ Ontbreekt in Dex';
+  if(rankNotice){rankNotice.textContent=e.missingId?'Melding bewaard.':e.selected&&e.option?'Gekozen: '+e.option.label:'Mogelijke match: '+rankLabel+'. Tik op de juiste afbeelding.'}
+  const notice=e.missingId?'⚠ Ontbreekt in Dex · bewaard':!e.dex?'Niet herkend':!opts.length?'Geen passende variant':'';
+  state.textContent=notice;state.hidden=!notice;
   use.hidden=!e.option;use.textContent=e.selected?'✓ Geselecteerd — wijzigen kan hieronder':'✓ Gebruik deze Pokémon';
   use.setAttribute('aria-pressed',String(!!e.selected));
   for(const b of card.querySelectorAll('button[data-scan-key]')){
@@ -1076,8 +1155,9 @@ function buildEntry(e){
   paintSelection();
  }
  function selectVariant(o,selected=true){
-  if(!o||!opts.some(v=>v.key===o.key))return;
-  e.option=o;select.value=o.key;e.selected=selected;showPreview();
+  if(!o||!opts.some(v=>v.key===o.key)||(!selected&&e.missingId))return;
+  if(selected&&e.missingId&&!removeMissing())return;
+  e.option=o;select.value=o.key;e.selected=selected;showPreview();if(selected)collapseVariants();
  }
  function optionButton(o,best=false){
   const b=create('button','scan-candidate'+(best?' scan-best':''));b.type='button';b.dataset.scanKey=o.key;
@@ -1085,23 +1165,34 @@ function buildEntry(e){
   if(o.art){const im=create('img');im.loading='lazy';im.src=o.art;im.alt='';b.append(im)}
   b.append(create('span','',o.label),create('span','scan-candidate-status',''));
   // Direct selection; tapping image or name invokes this same handler.
-  b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();selectVariant(o,true)};
+  b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();const wasOpen=allOpen;selectVariant(o,true);if(wasOpen&&!allOpen)card.scrollIntoView({block:'start',behavior:'instant'})};
   return b;
+ }
+ function collapseVariants(){
+  allOpen=false;gallery.hidden=true;gallery.replaceChildren();
+  browse.textContent='Alle varianten bekijken ('+opts.length+')';browse.setAttribute('aria-expanded','false');
  }
  function fillGallery(){
   gallery.replaceChildren();
-  const grid=create('div','scan-suggestion-grid');opts.forEach(o=>grid.append(optionButton(o)));gallery.append(grid);paintSelection();
+  const grid=create('div','scan-suggestion-grid'),rankedKeys=new Set(rankedOptions.map(o=>o.key));
+  const ordered=[...rankedOptions,...opts.filter(o=>!rankedKeys.has(o.key))];
+  ordered.forEach((o,i)=>grid.append(optionButton(o,rankedOptions.length>0&&i===0)));
+  const bottom=create('button','','Alle varianten inklappen');bottom.type='button';bottom.onclick=()=>{collapseVariants();browse.scrollIntoView({block:'nearest',behavior:'instant'})};
+  gallery.append(grid,bottom);paintSelection();
  }
- browse.onclick=()=>{allOpen=!allOpen;gallery.hidden=!allOpen;browse.textContent=allOpen?'Alle varianten inklappen':'Alle varianten bekijken ('+opts.length+')';if(allOpen)fillGallery()};
+ browse.onclick=()=>{
+  if(allOpen){collapseVariants();return}
+  allOpen=true;gallery.hidden=false;browse.textContent='Alle varianten inklappen';browse.setAttribute('aria-expanded','true');fillGallery();
+ };
  use.onclick=()=>{if(e.option)selectVariant(e.option,true)};
  function refresh(auto){
-  suggestVersion++;suggestions.replaceChildren();gallery.replaceChildren();allOpen=false;gallery.hidden=true;opts=e.dex?choices(e.dex,e.mode):[];
+  suggestVersion++;rankNotice=null;rankLabel='';rankedOptions=[];suggestions.replaceChildren();opts=e.dex?choices(e.dex,e.mode):[];collapseVariants();
   browse.hidden=!opts.length;browse.textContent='Alle varianten bekijken ('+opts.length+')';
   suggest.hidden=!e.sprite||opts.length<2;suggest.disabled=false;select.replaceChildren();const blank=create('option','','Kies de juiste variant…');blank.value='';select.append(blank);
   opts.forEach(o=>{const el=create('option','',o.label);el.value=o.key;select.append(el)});
   e.option=null;e.selected=false;
-  if(opts.length===1&&auto&&e.exact&&e.mode!=='both')selectVariant(opts[0],true);else showPreview();
-  hint.textContent=!e.dex?'Naam niet herkend? Typ de juiste Pokémonnaam of het Pokédexnummer.':!opts.length&&grouped.has(e.dex)?'Deze subvorm heeft eigen vinkjes: controleer hem handmatig in de Pokédex.':!opts.length?'Geen passende kaart. Probeer Gewoon én shiny of zoek een andere naam.':opts.length>1?'Tik op de juiste afbeelding. Je ziet direct een groen vinkje.':'Controleer of dit de juiste Pokémon is.';
+  if(opts.length===1&&auto&&e.exact&&e.mode!=='both'&&!e.missingId)selectVariant(opts[0],e.sprite&&[722,143].includes(e.dex)?false:true);else showPreview();
+  hint.textContent=!e.dex?'Naam of bijnaam niet herkend? Typ de soort, bijvoorbeeld Pikachu, of het Pokédexnummer.':!opts.length&&grouped.has(e.dex)?'Deze subvorm heeft eigen vinkjes: controleer hem handmatig in de Pokédex.':!opts.length?'Geen passende kaart. Probeer Gewoon én shiny of zoek een andere naam.':opts.length>1?'Controleer het voorstel of bekijk alle varianten.':([722,143].includes(e.dex)&&e.sprite?'Controleer het kostuum. Als de juiste variant ontbreekt, laat dit resultaat onbevestigd.':'Controleer of dit de juiste Pokémon is.');
   if(e.sprite&&opts.length>1)queueMicrotask(()=>{if(card.isConnected&&!suggest.disabled)suggest.click()});
  }
  function findSpecies(){const m=lookup(input.value);e.dex=m?.dex??null;e.exact=!!m?.exact;if(m)input.value=m.name;refresh(true)}
@@ -1111,7 +1202,7 @@ function buildEntry(e){
  mode.onchange=()=>{e.mode=mode.value;refresh(true)};
  select.onchange=()=>{const o=opts.find(o=>o.key===select.value);if(o)selectVariant(o,true);else{e.option=null;e.selected=false;showPreview()}};
  suggest.onclick=async()=>{
-  const version=++suggestVersion,options=opts.slice();suggest.disabled=true;
+  const version=++suggestVersion,options=opts.slice();suggest.disabled=true;rankNotice=null;rankLabel='';rankedOptions=[];
   suggestions.replaceChildren(create('small','scan-muted','Afbeeldingen vergelijken…'));
   try{
    // Use the narrow crop for ordinary costumes; wider crop is especially useful for balloons.
@@ -1131,18 +1222,17 @@ function buildEntry(e){
    }
    if(version!==suggestVersion||!card.isConnected)return;
    suggestions.replaceChildren();
-   if(!ranked.length){suggestions.append(create('small','scan-muted','Geen afbeeldingen vergelijkbaar. Bekijk alle varianten.'));if(!allOpen)browse.click();return}
-   ranked.sort((a,b)=>a.d-b.d);const best=ranked[0].o;
+   if(!ranked.length){suggestions.append(create('small','scan-muted','Geen afbeeldingen vergelijkbaar. Bekijk alle varianten.'));return}
+   ranked.sort((a,b)=>a.d-b.d);rankedOptions=ranked.map(v=>v.o);const best=rankedOptions[0];
    // Do not change any choice the user has made while comparison was running.
-   if(!e.option)selectVariant(best,false);
-   suggestions.append(create('small','scan-muted','Mogelijke match: '+best.label+'. Tik op de juiste afbeelding.'));
-   const grid=create('div','scan-suggestion-grid');
-   ranked.slice(0,10).forEach(({o},i)=>grid.append(optionButton(o,i===0)));suggestions.append(grid);paintSelection();
+   if(!e.option&&!e.missingId)selectVariant(best,false);
+   rankLabel=best.label;rankNotice=create('small','scan-muted','Mogelijke match: '+best.label+'. Tik op de juiste afbeelding.');suggestions.append(rankNotice);
+   paintSelection();
    if(ranked.length<usable.length)suggestions.append(create('small','scan-muted',(usable.length-ranked.length)+' afbeeldingen niet vergelijkbaar. Alle varianten blijven beschikbaar.'));
-  }catch(e){if(version===suggestVersion&&card.isConnected){suggestions.replaceChildren(create('small','scan-muted','Automatisch vergelijken lukt niet. Kies een variant uit alle afbeeldingen.'));if(!allOpen)browse.click()}}
+  }catch(e){if(version===suggestVersion&&card.isConnected){suggestions.replaceChildren(create('small','scan-muted','Automatisch vergelijken lukt niet. Bekijk alle varianten.'))}}
   finally{if(version===suggestVersion)suggest.disabled=false}
  };
- check.onchange=()=>{e.selected=check.checked&&!!e.option;paintSelection()};
+ check.onchange=()=>{e.selected=check.checked&&!!e.option&&!e.missingId;paintSelection();if(e.selected)collapseVariants()};
  hc.onchange=()=>{e.hundo=hc.checked};
  remove.onclick=()=>{suggestVersion++;entries=entries.filter(v=>v!==e);card.remove();updateCount()};
  refresh(true);
@@ -1262,15 +1352,27 @@ async function loadPicture(file){
 }
 function findBars(c){
  const W=c.width,H=c.height,cw=W/3,d=c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,W,H).data,found=[];
+ function hasCp(col,y){
+  let n=0;const top=Math.max(0,Math.round(y-.95*cw)),bottom=Math.max(0,Math.round(y-.72*cw));
+  for(let yy=top;yy<bottom;yy++)for(let x=Math.round((col+.12)*cw);x<Math.round((col+.9)*cw);x++){
+   const k=(yy*W+x)*4,r=d[k],g=d[k+1],b=d[k+2];if(r<140&&g<175&&b<175&&g>r+15)n++;
+  }
+  return n>=cw*cw*.0045;
+ }
  for(let col=0;col<3;col++){
   const x0=Math.round((col+.25)*cw),x1=Math.round((col+.75)*cw);let run=[];
-  function flush(){if(run.length>=2){const y=run[0];if(y-.95*cw>=H*.15)found.push({col,y})}run=[]}
-  for(let y=Math.round(H*.16);y<Math.round(H*.975);y++){
+  function flush(){if(run.length>=2){const y=run[0];if(y>=cw*.8)found.push({col,y,cp:hasCp(col,y)})}run=[]}
+  // Coordinates are based on the card width, not the height of the screenshot.
+  // This includes the first and last row in a tightly cropped screenshot.
+  for(let y=Math.max(0,Math.round(cw*.8));y<H;y++){
    let n=0;for(let x=x0;x<x1;x++){let i=(y*W+x)*4,r=d[i],g=d[i+1],b=d[i+2];if(g>160&&g-r>50&&g-b>22)n++}
    if(n>=cw*.18){if(run.length&&y-run[run.length-1]>3)flush();run.push(y)}else if(run.length&&y-run[run.length-1]>3)flush();
   }flush();
  }
- return found.sort((a,b)=>Math.abs(a.y-b.y)<cw*.08?a.col-b.col:a.y-b.y).slice(0,30);
+ // Ignore incomplete previous rows underneath the search bar in full screenshots.
+ const groups=[];
+ for(const a of found.sort((a,b)=>a.y-b.y)){let g=groups.find(g=>Math.abs(g[0].y-a.y)<cw*.08);if(!g){g=[];groups.push(g)}g.push(a)}
+ return groups.flatMap(g=>g.length>1&&g.filter(a=>a.cp).length<2?[]:g.filter(a=>a.cp).sort((a,b)=>a.col-b.col)).slice(0,30);
 }
 function crop(c,x,y,w,h,scale=1){x=Math.max(0,Math.round(x));y=Math.max(0,Math.round(y));w=Math.min(Math.round(w),c.width-x);h=Math.min(Math.round(h),c.height-y);const out=canvas(w*scale,h*scale);out.getContext('2d').drawImage(c,x,y,w,h,0,0,out.width,out.height);return out}
 function readTsv(tsv,slot,n){const parts=Array.from({length:n},()=>[]);for(const line of String(tsv||'').split('\n').slice(1)){const f=line.split('\t');if(f.length<12||Number(f[0])!==5||!f[11]?.trim())continue;const y=Number(f[7])+Number(f[9])/2,i=Math.floor(y/slot);if(i>=0&&i<n)parts[i].push({x:Number(f[6]),text:f.slice(11).join(' ')});}return parts.map(a=>a.sort((x,y)=>x.x-y.x).map(x=>x.text).join(' '))}
@@ -1279,7 +1381,10 @@ async function scanImage(c,worker,mode,hundo){
  if(!bars.length)return 0;
  const strips=canvas(720,slot*bars.length),ctx=strips.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,strips.width,strips.height);
  for(let i=0;i<bars.length;i++){
-  const {col,y}=bars[i];const t=crop(c,col*cw,y-.23*cw,cw,.23*cw-2,1);const ratio=Math.min(700/t.width,140/t.height);ctx.drawImage(t,8,i*slot+5,t.width*ratio,t.height*ratio);
+  const {col,y}=bars[i];const t=crop(c,col*cw,y-.23*cw,cw,.23*cw-2,1);const tctx=t.getContext('2d',{willReadFrequently:true}),pixels=tctx.getImageData(0,0,t.width,t.height);
+  for(let k=0;k<pixels.data.length;k+=4){const dark=pixels.data[k]<135&&pixels.data[k+1]<175&&pixels.data[k+2]<175;pixels.data[k]=pixels.data[k+1]=pixels.data[k+2]=dark?0:255;pixels.data[k+3]=255}
+  tctx.putImageData(pixels,0,0);
+  const ratio=Math.min(700/t.width,140/t.height);ctx.drawImage(t,8,i*slot+5,t.width*ratio,t.height*ratio);
  }
  const r=await worker.recognize(strips,{}, {text:true,tsv:true});const texts=readTsv(r.data.tsv,slot,bars.length);
  for(let i=0;i<bars.length;i++){const {col,y}=bars[i];const thumb=crop(c,col*cw,y-.95*cw,cw,.97*cw,Math.min(1,280/cw)).toDataURL('image/jpeg',.84);const sprite=crop(c,(col+.14)*cw,y-.65*cw,.72*cw,.42*cw,1).toDataURL('image/png');const wideSprite=crop(c,(col+.14)*cw,y-.73*cw,.72*cw,.50*cw,1).toDataURL('image/png');addEntry({raw:texts[i],thumb,sprite,wideSprite,mode,hundo});}
@@ -1312,7 +1417,7 @@ function applySelected(){
  for(const e of processed)e.card?.remove();
  entries=entries.filter(e=>!processed.has(e));updateCount();
  if(accepted.size){
-  const remaining=entries.length;
+  const remaining=entries.filter(e=>!e.missingId).length;
   const summary=accepted.size+' aangevinkt'+(remaining?' · '+remaining+' onbevestigd':'');
   if(remaining)setStatus(accepted.size+' aangevinkt. '+remaining+' onbevestigde resultaat/resultaten bewaard voor wanneer je de scanner weer opent.');
   closeScan(summary);
@@ -1320,14 +1425,15 @@ function applySelected(){
 
 }
 function closeScan(summary=''){
+ for(const e of entries.filter(e=>e.missingId))e.card?.remove();entries=entries.filter(e=>!e.missingId);updateCount();
  panel.hidden=true;open.setAttribute('aria-expanded','false');
  open.textContent='📸 Scan mijn verzameling'+(summary?' · '+summary:entries.length?' · '+entries.length+' onbevestigd':'');
- open.focus({preventScroll:true});const toTop=()=>{if(!panel.hidden)return;if(document.scrollingElement)document.scrollingElement.scrollTop=0;window.scrollTo({top:0,left:0,behavior:'instant'})};toTop();requestAnimationFrame(toTop);setTimeout(toTop,80);
+ byId('sideMenuOpen').focus({preventScroll:true});const toTop=()=>{if(!panel.hidden)return;if(document.scrollingElement)document.scrollingElement.scrollTop=0;window.scrollTo({top:0,left:0,behavior:'instant'})};toTop();requestAnimationFrame(toTop);setTimeout(toTop,80);
 }
 open.onclick=()=>{
- if(!panel.hidden){closeScan();return}
+ byId('sideMenuClose').click();
  panel.hidden=false;open.setAttribute('aria-expanded','true');open.textContent='📸 Scan mijn verzameling';
- const names=byId('scanNames');names.replaceChildren();catalog().forEach(x=>{const o=create('option');o.value=x.name;names.append(o)});panel.scrollIntoView({behavior:'smooth',block:'start'});
+ const names=byId('scanNames');names.replaceChildren();catalog().forEach(x=>{const o=create('option');o.value=x.name;names.append(o)});byId('scanClose').focus({preventScroll:true});panel.scrollIntoView({behavior:'smooth',block:'start'});
 };
 byId('scanClose').onclick=()=>closeScan();
 byId('scanDone').onclick=()=>{if(!busy)closeScan()};
@@ -1335,6 +1441,6 @@ byId('scanDone').onclick=()=>{if(!busy)closeScan()};
 start.onclick=scan;apply.onclick=applySelected;
 byId('scanManual').onclick=()=>{addEntry({raw:'',mode:modeInput.value,hundo:hundoInput.checked});setStatus('Voer de Pokémonnaam in en kies de exacte variant.')};
 byId('scanClear').onclick=()=>{if(busy)return;if(entries.length&&!confirm('Onbevestigde scanresultaten wissen?'))return;entries=[];results.replaceChildren();setStatus('Kies een screenshot om te beginnen.');updateCount()};
-updateCount();
+renderMissing();updateCount();
 })();
 </script></body></html>
