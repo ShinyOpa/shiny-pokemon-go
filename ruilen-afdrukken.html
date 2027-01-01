@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pokédex GO – Ruillijst afdrukken</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101722;color:#edf4fc;font:16px system-ui,Arial,sans-serif}
+nav{max-width:760px;margin:auto;padding:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav button,nav a{font:600 16px system-ui;color:#fff;background:#233b50;border:1px solid #536a82;border-radius:10px;padding:12px 15px;cursor:pointer;text-decoration:none}nav button{background:#087550}nav button:disabled{opacity:.5;cursor:default}
+#status{max-width:730px;margin:0 auto 12px;padding:0 12px;color:#d4e2ed}main{max-width:730px;margin:0 auto 20px;background:white;color:#111;padding:18px;border-radius:8px}h1{text-align:center;font-size:21px;margin:0 0 5px}#meta{text-align:center;margin:0 0 16px;font-size:14px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.card{border:1px solid #999;border-radius:6px;min-width:0;padding:7px;text-align:center;display:flex;flex-direction:column;align-items:center;break-inside:avoid;page-break-inside:avoid}.card img,.placeholder{display:block;width:100%;max-width:104px;height:104px;object-fit:contain;margin:3px 0 5px}.card b{overflow-wrap:anywhere;font-size:13px;flex:1}.card small{font-size:11px;color:#333}.card strong{font-size:14px;margin-top:5px}
+@page{size:A4;margin:12mm}
+@media print{html,body{background:white;color:#111}nav,#status{display:none!important}main{max-width:none;margin:0;padding:0;border-radius:0}h1{font-size:17pt}#meta{font-size:10pt;margin-bottom:4mm}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:2mm}.card{padding:1.6mm;min-height:43mm}.card img,.placeholder{height:25mm;max-width:25mm}.card b{font-size:9pt}.card small{font-size:8pt}.card strong{font-size:10pt}}
+@media screen and (max-width:400px){main{margin:0 8px 16px;padding:10px}.card{padding:3px}.card img,.placeholder{height:68px}.card b{font-size:11px}.card strong{font-size:12px}}
+</style></head>
+<body><nav><button id="print" disabled>🖨️ Afdrukken / PDF opslaan</button><a href="./">Terug naar Dex</a></nav><p id="status" role="status">Afdrukvoorbeeld laden…</p>
+<main><h1 id="title">RUILLIJST</h1><p id="meta"></p><div id="grid" class="grid"></div></main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const category=new URLSearchParams(location.search).get('type')==='costume'?'costume':'ordinary';
+const rows=[];let readError=false;
+try{
+ const snapshot=JSON.parse(localStorage.getItem('pokedex_trade_print_v1_'+category)||'[]');
+ if(Array.isArray(snapshot))for(const item of snapshot){
+  if(!item||typeof item.name!=='string'||!Number.isInteger(item.dex)||!Number.isSafeInteger(item.qty)||item.qty<=0)continue;
+  rows.push(item);
+ }
+}catch(e){readError=true}
+byId('title').textContent='RUILLIJST – '+(category==='costume'?'SHINY KOSTUUM':'SHINY');
+byId('meta').textContent=rows.length+' verschillende varianten · '+rows.reduce((sum,item)=>sum+item.qty,0)+' Pokémon beschikbaar voor ruil';
+const pictures=[];
+for(const item of rows){
+ const card=document.createElement('article');card.className='card';
+ const number=document.createElement('small');number.textContent='#'+String(item.dex).padStart(3,'0');card.append(number);
+ let src='';try{const u=new URL(item.art);if(u.protocol==='https:'||u.protocol==='http:')src=u.href}catch(e){}
+ if(src){const img=document.createElement('img');img.alt='';img.src=src;img.onerror=()=>{const p=document.createElement('div');p.className='placeholder';p.textContent='Geen afbeelding';img.replaceWith(p)};card.append(img);pictures.push(img)}
+ else{const p=document.createElement('div');p.className='placeholder';p.textContent='Geen afbeelding';card.append(p)}
+ const name=document.createElement('b');name.textContent=item.name;
+ const qty=document.createElement('strong');qty.textContent='Aantal: '+item.qty;
+ card.append(name,qty);byId('grid').append(card);
+}
+const ready=Promise.all(pictures.map(img=>Promise.race([img.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,5000))])));
+ready.then(()=>{byId('print').disabled=!rows.length;byId('status').textContent=rows.length?'Klaar om af te drukken. Kies in het afdrukvenster je printer of Opslaan als PDF.':readError?'De ruillijst kon niet worden gelezen.':'Geen Pokémon beschikbaar voor ruil. Open Ruilen in de Dex en maak de afdruklijst opnieuw.'});
+byId('print').onclick=()=>window.print();
+</script></body></html>

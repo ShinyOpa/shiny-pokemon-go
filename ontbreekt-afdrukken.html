@@ -3,9 +3,9 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101722;color:#edf4fc;font:16px system-ui,Arial,sans-serif}
 nav{max-width:760px;margin:auto;padding:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav button,nav a{font:600 16px system-ui;color:#fff;background:#233b50;border:1px solid #536a82;border-radius:10px;padding:12px 15px;cursor:pointer;text-decoration:none}nav button:first-child{background:#087550}nav button:disabled{opacity:.5;cursor:default}
-#status{max-width:730px;margin:0 auto 12px;padding:0 12px;color:#d4e2ed}main{max-width:730px;margin:0 auto 20px;background:white;color:#111;padding:18px;border-radius:8px}h1{text-align:center;font-size:21px;margin:0 0 5px}#meta{text-align:center;margin:0 0 16px;font-size:14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.card{border:1px solid #999;border-radius:6px;min-width:0;padding:7px;text-align:center;display:flex;flex-direction:column;align-items:center;break-inside:avoid;page-break-inside:avoid}.card img,.placeholder{display:block;width:100%;max-width:104px;height:104px;object-fit:contain;margin-bottom:5px}.card b{overflow-wrap:anywhere;font-size:14px}.card small{font-size:12px;color:#333}
+#status{max-width:730px;margin:0 auto 12px;padding:0 12px;color:#d4e2ed}main{max-width:730px;margin:0 auto 20px;background:white;color:#111;padding:18px;border-radius:8px}h1{text-align:center;font-size:21px;margin:0 0 5px}#meta{text-align:center;margin:0 0 16px;font-size:14px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.card{border:1px solid #999;border-radius:6px;min-width:0;padding:7px;text-align:center;display:flex;flex-direction:column;align-items:center;break-inside:avoid;page-break-inside:avoid}.card img,.placeholder{display:block;width:100%;max-width:104px;height:104px;object-fit:contain;margin-bottom:5px}.card b{overflow-wrap:anywhere;font-size:14px}.card small{font-size:12px;color:#333}
 @page{size:A4;margin:12mm}
-@media print{html,body{background:white;color:#111}nav,#status{display:none!important}main{max-width:none;margin:0;padding:0;border-radius:0}h1{font-size:17pt}#meta{font-size:10pt;margin-bottom:4mm}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}.card{padding:2mm;min-height:43mm}.card img,.placeholder{height:28mm;max-width:28mm}.card b{font-size:10pt}.card small{font-size:9pt}}
+@media print{html,body{background:white;color:#111}nav,#status{display:none!important}main{max-width:none;margin:0;padding:0;border-radius:0}h1{font-size:17pt}#meta{font-size:10pt;margin-bottom:4mm}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm}.card{padding:2mm;min-height:43mm}.card img,.placeholder{height:28mm;max-width:28mm}.card b{font-size:10pt}.card small{font-size:9pt}}
 @media screen and (max-width:400px){main{margin:0 8px 16px;padding:10px}.card{padding:4px}.card img,.placeholder{height:82px}.card b{font-size:12px}}
 </style></head>
 <body><nav><button id="print" disabled>🖨️ Afdrukken</button><button id="pdf" disabled>PDF opslaan</button><a id="back" href="./">Terug naar Dex</a></nav><p id="status" role="status">Afdrukvoorbeeld laden…</p>
@@ -57,17 +57,18 @@ async function exportPdf(){
  const button=byId('pdf');button.disabled=true;byId('status').textContent='PDF voorbereiden…';
  try{
   await ready;const canvas=document.createElement('canvas'),w=1240,h=1754;canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');const pages=[];
-  for(let offset=0;offset<items.length;offset+=12){
+  const columns=4,perPage=20;
+  for(let offset=0;offset<items.length;offset+=perPage){
    ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';
    textFit(ctx,'ONTBREEKT IN DEX',w/2,80,w-100,39,'bold');textFit(ctx,items.length+' meldingen · Pokédex GO',w/2,128,w-100,26);
-   const cw=350,ch=345,gap=15,left=(w-3*cw-2*gap)/2;
-   for(let i=offset;i<Math.min(offset+12,items.length);i++){
-    const j=i-offset,x=left+(j%3)*(cw+gap),y=180+Math.floor(j/3)*(ch+gap),img=pictures[i],item=items[i];
+   const cw=274,ch=282,gap=15,left=(w-columns*cw-(columns-1)*gap)/2;
+   for(let i=offset;i<Math.min(offset+perPage,items.length);i++){
+    const j=i-offset,x=left+(j%columns)*(cw+gap),y=180+Math.floor(j/columns)*(ch+gap),img=pictures[i],item=items[i];
     ctx.strokeStyle='#aaa';ctx.lineWidth=2;ctx.strokeRect(x,y,cw,ch);
-    if(img&&img.complete&&img.naturalWidth){const scale=Math.min(245/img.naturalWidth,245/img.naturalHeight);const iw=img.naturalWidth*scale,ih=img.naturalHeight*scale;ctx.drawImage(img,x+(cw-iw)/2,y+12+(245-ih)/2,iw,ih)}
-    ctx.fillStyle='#111';textFit(ctx,item.label,x+cw/2,y+282,cw-16,26,'bold');textFit(ctx,modeLabel(item),x+cw/2,y+315,cw-16,22);
+    if(img&&img.complete&&img.naturalWidth){const scale=Math.min(195/img.naturalWidth,195/img.naturalHeight);const iw=img.naturalWidth*scale,ih=img.naturalHeight*scale;ctx.drawImage(img,x+(cw-iw)/2,y+12+(195-ih)/2,iw,ih)}
+    ctx.fillStyle='#111';textFit(ctx,item.label,x+cw/2,y+225,cw-14,24,'bold');textFit(ctx,modeLabel(item),x+cw/2,y+256,cw-14,21);
    }
-   textFit(ctx,'Pagina '+(Math.floor(offset/12)+1)+' / '+Math.ceil(items.length/12),w/2,h-48,w-100,22);
+   textFit(ctx,'Pagina '+(Math.floor(offset/perPage)+1)+' / '+Math.ceil(items.length/perPage),w/2,h-48,w-100,22);
    const data=canvas.toDataURL('image/jpeg',.88).split(',')[1];pages.push(Uint8Array.from(atob(data),c=>c.charCodeAt(0)));
   }
   const blob=makePdf(pages,w,h),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Pokédex-GO-Ontbreekt-in-Dex.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);byId('status').textContent='PDF gemaakt. Open het bestand in je downloads om het af te drukken.';
